@@ -12,11 +12,14 @@ class RingToneServices {
   bool get isPlaying => _isPlaying;
 
   Future<void> playRingTone() async {
+    print("RingToneServices: playRingTone() called");
     if (_isPlaying) return;
     await _player.setReleaseMode(ReleaseMode.loop);
     await _player.setVolume(1.0);
     await _player.play(AssetSource("sound/ringtone.mp3"));
     _isPlaying = true;
+    print("RingToneServices: Ringtone started playing");
+
   }
 
   Future<void> stopRingTone() async {
